@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h4>Historial de la solicitud <code>{{ s.codigo }}</code></h4>
+<p class="text-muted">{{ s.tipo }} · recibida el {{ s.fecha_recepcion }}</p>
+<div class="card shadow-sm"><table class="table mb-0">
+ <thead class="table-light"><tr><th>Estado</th><th>Fecha y hora</th><th>Usuario</th></tr></thead>
+ <tbody>{% for x in h %}<tr><td>{{ x.estado }}</td><td>{{ x.fecha_hora }}</td><td>{{ x.usuario }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

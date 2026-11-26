@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Seguimiento de trámites{% endblock %} · Carrera de Computación</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+<style>
+ body{background:#f4f6f8}
+ .navbar{background:#1E2A38}
+ .estado{font-weight:600}
+ .pasos{display:flex;gap:.4rem;margin:1rem 0}
+ .paso{flex:1;text-align:center;padding:.45rem .2rem;border-radius:.4rem;background:#e5e7eb;color:#6b7280;font-size:.85rem}
+ .paso.hecho{background:#2F5D62;color:#fff}
+ .paso.actual{background:#1E2A38;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4">
+ <div class="container">
+  <span class="navbar-brand">Seguimiento de trámites · Secretaría de Computación</span>
+  <div>
+   <a class="btn btn-sm btn-outline-light me-2" href="{{ url_for('consulta') }}">Consultar estado</a>
+   {% if session.usuario %}
+     <a class="btn btn-sm btn-outline-light me-2" href="{{ url_for('panel') }}">Panel</a>
+     <span class="text-light small me-2">{{ session.usuario }} ({{ session.rol }})</span>
+     <a class="btn btn-sm btn-light" href="{{ url_for('salir') }}">Salir</a>
+   {% else %}
+     <a class="btn btn-sm btn-light" href="{{ url_for('login') }}">Ingreso personal</a>
+   {% endif %}
+  </div>
+ </div>
+</nav>
+<main class="container">
+ {% with msgs = get_flashed_messages(with_categories=true) %}
+  {% for cat, m in msgs %}<div class="alert alert-{{ cat }}">{{ m }}</div>{% endfor %}
+ {% endwith %}
+ {% block contenido %}{% endblock %}
+ <p class="text-muted small mt-5">Prototipo académico con datos ficticios · Primera demostración</p>
+</main>
+</body></html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <h4 class="mb-0">Solicitudes registradas</h4>
+ {% if session.rol == 'secretaria' %}<a class="btn btn-dark" href="{{ url_for('registrar') }}">+ Registrar solicitud</a>{% endif %}
+</div>
+<div class="card shadow-sm"><table class="table table-hover mb-0 align-middle">
+ <thead class="table-light"><tr><th>Código</th><th>Tipo de trámite</th><th>Recepción</th><th>Estado</th><th>Actualizado</th><th></th></tr></thead>
+ <tbody>
+ {% for f in filas %}
+  <tr><td><code>{{ f.codigo }}</code></td><td>{{ f.tipo }}</td><td>{{ f.fecha_recepcion }}</td>
+  <td class="estado">{{ f.estado }}</td><td>{{ f.actualizado }}</td>
+  <td class="text-end">
+   {% if f.estado != 'Entregada' %}
+   <form method="post" action="{{ url_for('cambiar_estado', sid=f.id) }}" class="d-inline">
+    <button class="btn btn-sm btn-outline-dark">Avanzar a «{{ estados[estados.index(f.estado)+1] }}»</button></form>
+   {% endif %}
+   <a class="btn btn-sm btn-link" href="{{ url_for('historial', sid=f.id) }}">Historial</a>
+  </td></tr>
+ {% else %}<tr><td colspan="6" class="text-muted">No hay solicitudes registradas.</td></tr>{% endfor %}
+ </tbody></table></div>
+{% endblock %}

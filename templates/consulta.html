@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="card shadow-sm"><div class="card-body p-4">
+ <h4 class="mb-1">Consulta el estado de tu trámite</h4>
+ <p class="text-muted">Ingresa el código de 6 caracteres que te entregó la secretaría.</p>
+ <form method="post" class="d-flex gap-2">
+  <input name="codigo" value="{{ codigo }}" maxlength="6" class="form-control form-control-lg text-uppercase" placeholder="Ej.: K7M2QX" autofocus>
+  <button class="btn btn-lg btn-dark">Consultar</button>
+ </form>
+ {% if error %}<div class="alert alert-warning mt-3 mb-0">{{ error }}</div>{% endif %}
+ {% if resultado %}
+  <hr>
+  <p class="mb-1"><strong>Código:</strong> {{ resultado.codigo }} · <strong>Trámite:</strong> {{ resultado.tipo }}</p>
+  <p class="mb-1">Estado actual: <span class="estado">{{ resultado.estado }}</span></p>
+  {% set i = estados.index(resultado.estado) %}
+  <div class="pasos">
+   {% for e in estados %}<div class="paso {{ 'actual' if loop.index0 == i else ('hecho' if loop.index0 < i else '') }}">{{ e }}</div>{% endfor %}
+  </div>
+  <p class="text-muted small mb-0">Última actualización: {{ resultado.actualizado }}</p>
+ {% endif %}
+</div></div></div></div>
+{% endblock %}
